@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" font-family="'Segoe UI',Verdana,sans-serif">
+  <rect width="400" height="300" fill="#5a5a5a"/>
+  <circle cx="200" cy="128" r="94" fill="none" stroke="#2b1608" stroke-width="5" stroke-dasharray="14 10" opacity="0.55"/>
+  <text x="200" y="138" font-size="112" text-anchor="middle" dominant-baseline="central">🧂</text>
+  <rect x="0" y="248" width="400" height="52" fill="#58180D"/>
+  <text x="200" y="281" font-size="22" fill="#E9DFC6" text-anchor="middle">Соль от демонов</text>
+</svg>
