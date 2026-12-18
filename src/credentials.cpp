@@ -1,4 +1,4 @@
-#include "coursework/credentials.hpp"
+#include "credentials.hpp"
 
 #include <charconv>
 #include <cstdlib>
@@ -9,7 +9,6 @@
 
 using namespace std;
 
-namespace coursework {
 
 static string Hex(const unsigned char* bytes, size_t count) {
     string digits = "0123456789abcdef";
@@ -99,4 +98,3 @@ bool VerifyPassword(string_view password, const PasswordRecord& record) {
            SameSecret(DerivePassword(password, record.salt), record.hash);
 }
 
-}  // namespace coursework

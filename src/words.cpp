@@ -1,14 +1,13 @@
-#include "coursework/words.hpp"
+#include "words.hpp"
 
 #include <fstream>
 #include <iterator>
 
-#include "coursework/credentials.hpp"
-#include "coursework/util/vector.h"
+#include "credentials.hpp"
+#include "util/vector.h"
 
 using namespace std;
 
-namespace coursework {
 
 static string Lower(string text) {
     string upper = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
@@ -90,4 +89,13 @@ size_t RemoveBlockedWords(string& text) {
     return removed;
 }
 
-}  // namespace coursework
+bool ContainsBlockedWords(const string& text) {
+    Vector<string> words = ReadWords();
+    string folded = Lower(text);
+    for (size_t i = 0; i < words.Size(); ++i) {
+        if (folded.find(words[i]) != string::npos)
+            return true;
+    }
+    return false;
+}
+

@@ -3,8 +3,8 @@
 #include <string>
 #include <string_view>
 
-#include "coursework/database.hpp"
-#include "coursework/util/vector.h"
+#include "database.hpp"
+#include "util/vector.h"
 
 using namespace std;
 
@@ -27,8 +27,8 @@ string ThreadPage(const Viewer& viewer, const string& threadRef, const Vector<Po
 string LoginPage();
 string RegisterPage();
 string SignInPage();
-string ModeratorPage(const Viewer& viewer, const Vector<Post>& posts, const Vector<LogEntry>& log);
+string ModeratorPage(const Viewer& viewer, const Vector<Post>& posts, const Vector<LogEntry>& log, const Vector<Thread>& threads);
 string ShopPage(const Viewer& viewer, const Vector<ShopItem>& items, const Vector<Thread>& sellers);
 string ErrorPage(string_view text);
 
-}  // namespace coursework::web
+}

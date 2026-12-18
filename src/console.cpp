@@ -2,17 +2,16 @@
 #include <iostream>
 #include <string>
 
-#include "coursework/credentials.hpp"
-#include "coursework/db/db_session.hpp"
-#include "coursework/errors.hpp"
-#include "coursework/journal.hpp"
-#include "coursework/store/board_store.hpp"
-#include "coursework/store/operator_store.hpp"
-#include "coursework/store/post_store.hpp"
+#include "credentials.hpp"
+#include "db/db_session.hpp"
+#include "errors.hpp"
+#include "journal.hpp"
+#include "store/board_store.hpp"
+#include "store/operator_store.hpp"
+#include "store/post_store.hpp"
 
 using namespace std;
 
-namespace coursework {
 
 static string Ask(const string& label) {
     cout << label << flush;
@@ -169,4 +168,3 @@ int RunConsole(int argc, char** argv) {
     return 0;
 }
 
-}  // namespace coursework

@@ -30,7 +30,7 @@ add_library(coursework_core
     src/words.cpp
 )
 set_target_properties(coursework_core PROPERTIES CXX_STANDARD 17)
-target_include_directories(coursework_core PUBLIC include)
+target_include_directories(coursework_core PUBLIC src)
 target_include_directories(coursework_core SYSTEM PUBLIC "${PQXX_INCLUDE_DIR}")
 target_include_directories(coursework_core PRIVATE библиотеки)
 target_link_libraries(coursework_core PUBLIC "${PQXX_LIBRARY}" PRIVATE OpenSSL::Crypto)

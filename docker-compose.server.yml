@@ -1,0 +1,86 @@
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: coursework
+      POSTGRES_USER: coursework
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      APP_DB_PASSWORD: "${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "coursework", "-d", "coursework"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/init/02-grant.sh:/docker-entrypoint-initdb.d/02-grant.sh:ro
+    networks:
+      - dbnet
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512m
+
+  board-web:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      MOD_USERNAME: "${MOD_USERNAME:-moderator}"
+      MOD_PASSWORD: "${MOD_PASSWORD:?Set MOD_PASSWORD in .env}"
+      MOD_BOT_TOKEN: "${MOD_BOT_TOKEN:?Set MOD_BOT_TOKEN in .env}"
+      CTF_FLAG: "${CTF_FLAG:?Set CTF_FLAG in .env}"
+      MOD_WORDS: "${MOD_WORDS:-}"
+      PGHOST: postgres
+      PGDATABASE: coursework
+      PGUSER: tavern_app
+      PGPASSWORD: "${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - board-data:/data
+    ports:
+      - "127.0.0.1:${BOARD_PORT:-8088}:8080"
+    networks:
+      - webnet
+      - dbnet
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 256m
+
+  mod-bot:
+    build:
+      context: ./bot
+      dockerfile: Dockerfile.playwright
+    restart: unless-stopped
+    environment:
+      BOARD_URL: http://board-web:8080
+      MOD_USERNAME: "${MOD_USERNAME:-moderator}"
+      MOD_PASSWORD: "${MOD_PASSWORD:?Set MOD_PASSWORD in .env}"
+      MOD_BOT_TOKEN: "${MOD_BOT_TOKEN:?Set MOD_BOT_TOKEN in .env}"
+      POLL_INTERVAL: "5"
+    depends_on:
+      - board-web
+    networks:
+      - webnet
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1g
+
+networks:
+  webnet:
+  dbnet:
+    internal: true
+
+volumes:
+  board-data:
+  postgres-data:

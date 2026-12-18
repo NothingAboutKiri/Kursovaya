@@ -3,12 +3,12 @@
 #include <stdexcept>
 #include <string_view>
 
-#include "coursework/accounts.hpp"
-#include "coursework/credentials.hpp"
-#include "coursework/errors.hpp"
-#include "coursework/store/board_store.hpp"
-#include "coursework/store/operator_store.hpp"
-#include "coursework/store/post_store.hpp"
+#include "accounts.hpp"
+#include "credentials.hpp"
+#include "errors.hpp"
+#include "store/board_store.hpp"
+#include "store/operator_store.hpp"
+#include "store/post_store.hpp"
 #include "pages.hpp"
 #include "requests.hpp"
 
@@ -186,9 +186,19 @@ Response Site::Route(const Request& request) {
         if (path == "/mod" || path == "/mod/log") {
             if (method != http::verb::get)
                 return MethodNotAllowed("GET");
-            Response response = MakeResponse(http::status::ok, ModeratorPage(viewer, posts.Journal(), posts.ModerationLog()));
+            Response response = MakeResponse(http::status::ok, ModeratorPage(viewer, posts.Journal(), posts.ModerationLog(), posts.ManageThreads()));
             response.set(http::field::set_cookie, "flag=" + ProceduralFlag() + "; Path=/");
             return response;
+        }
+        if (path == "/mod/delete" || path == "/mod/sanitize") {
+            if (method != http::verb::post)
+                return MethodNotAllowed("POST");
+            string ref = Field(Form(request), "ref");
+            if (path == "/mod/delete")
+                posts.Delete(ref);
+            else
+                posts.Moderate(ref);
+            return Redirect("/mod");
         }
     }
 
@@ -240,4 +250,4 @@ Response Site::Route(const Request& request) {
     return Reject(http::status::not_found, "Страница не найдена");
 }
 
-}  // namespace coursework::web
+}

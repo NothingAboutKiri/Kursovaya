@@ -1,10 +1,9 @@
-#include "coursework/errors.hpp"
+#include "errors.hpp"
 
 #include <iostream>
 
 using namespace std;
 
-namespace coursework {
 
 void ErrorHub::Subscribe(ErrorObserver* observer) {
     observers.PushBack(observer);
@@ -30,4 +29,3 @@ ErrorHub& Errors() {
     return hub;
 }
 
-}  // namespace coursework

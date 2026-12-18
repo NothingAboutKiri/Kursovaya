@@ -68,4 +68,4 @@ void StartServer(Site& site, const string& host, unsigned short port) {
     serving.get();
 }
 
-}  // namespace coursework::web
+}

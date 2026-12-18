@@ -1,13 +1,12 @@
-#include "coursework/journal.hpp"
+#include "journal.hpp"
 
 #include <fstream>
-#include "coursework/credentials.hpp"
+#include "credentials.hpp"
 #include "json.hpp"
 
 using namespace std;
 using nlohmann::json;
 
-namespace coursework {
 
 void WriteJournal(const filesystem::path& path, const Vector<Post>& posts) {
     json records = json::array();
@@ -54,4 +53,3 @@ Vector<Post> ReadJournal(const filesystem::path& path) {
     return posts;
 }
 
-}  // namespace coursework

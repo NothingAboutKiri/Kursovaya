@@ -1,8 +1,7 @@
-#include "coursework/db/db_result.hpp"
+#include "db/db_result.hpp"
 
 using namespace std;
 
-namespace coursework {
 
 DbResult::DbResult(pqxx::result rows)
     : rows(move(rows)) {
@@ -20,4 +19,3 @@ int DbResult::GetInt(int row, const string& name) const {
     return rows[row][name].as<int>();
 }
 
-}  // namespace coursework

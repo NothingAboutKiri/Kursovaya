@@ -1,9 +1,8 @@
-#include "coursework/store/operator_store.hpp"
+#include "store/operator_store.hpp"
 
-#include "coursework/db/db_params.hpp"
+#include "db/db_params.hpp"
 
 using namespace std;
-using namespace coursework;
 
 OperatorStore::OperatorStore(DbSession& db) : db(db) {}
 

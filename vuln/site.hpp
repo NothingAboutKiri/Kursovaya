@@ -2,8 +2,8 @@
 
 #include <boost/beast/http.hpp>
 
-#include "coursework/database.hpp"
-#include "coursework/db/db_session.hpp"
+#include "database.hpp"
+#include "db/db_session.hpp"
 
 using namespace std;
 
@@ -33,4 +33,4 @@ Response MakeResponse(http::status status, string body,
 void StartServer(Site& site, const string& host, unsigned short port);
 int RunWeb(int argc, char** argv);
 
-}  // namespace coursework::web
+}

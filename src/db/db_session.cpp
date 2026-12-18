@@ -1,13 +1,10 @@
-#include "coursework/db/db_session.hpp"
+#include "db/db_session.hpp"
 
 #include <cstdlib>
-#include <fstream>
-#include <iterator>
 #include <stdexcept>
 
 using namespace std;
 
-namespace coursework {
 
 static string DatabaseAddress() {
     const char* address = getenv("DATABASE_URL");
@@ -19,13 +16,6 @@ static string DatabaseAddress() {
 static string EnvOr(const char* name, const char* fallback) {
     const char* value = getenv(name);
     return value ? string(value) : string(fallback);
-}
-
-static string ReadTextFile(const string& path) {
-    ifstream file(path);
-    if (!file)
-        throw runtime_error("Не удалось прочитать файл: " + path);
-    return string(istreambuf_iterator<char>(file), istreambuf_iterator<char>());
 }
 
 DbTransaction::DbTransaction(DbSession& session)
@@ -54,11 +44,6 @@ void PgSession::Connect() {
     connection->set_client_encoding("UTF8");
     if (connection->get_var("server_encoding") != "UTF8")
         throw runtime_error("Для PostgreSQL требуется база в UTF-8");
-    int schemaLock = 22715991;
-    pqxx::work transaction(*connection);
-    transaction.exec_params(queries.Get("schema/lock"), schemaLock);
-    transaction.exec(ReadTextFile(EnvOr("SCHEMA_FILE", "database/schema.sql")));
-    transaction.commit();
     conn = move(connection);
 }
 
@@ -108,4 +93,3 @@ void PgSession::Rollback() noexcept {
     active.reset();
 }
 
-}  // namespace coursework

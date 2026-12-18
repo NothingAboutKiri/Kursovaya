@@ -4,9 +4,9 @@
 #include <string>
 #include <thread>
 
-#include "coursework/credentials.hpp"
-#include "coursework/errors.hpp"
-#include "coursework/store/board_store.hpp"
+#include "credentials.hpp"
+#include "errors.hpp"
+#include "store/board_store.hpp"
 #include "site.hpp"
 
 using namespace std;
@@ -53,4 +53,4 @@ int RunWeb(int argc, char** argv) {
     return 0;
 }
 
-}  // namespace coursework::web
+}

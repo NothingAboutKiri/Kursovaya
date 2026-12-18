@@ -1,11 +1,10 @@
-#include "coursework/database.hpp"
+#include "database.hpp"
 
 #include <charconv>
 #include <ctime>
 
 using namespace std;
 
-namespace coursework {
 
 PostId ReadId(const string& text, bool allowZero) {
     PostId id;
@@ -22,4 +21,3 @@ Timestamp Now() {
     return now;
 }
 
-}  // namespace coursework

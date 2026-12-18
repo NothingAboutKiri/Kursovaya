@@ -1,9 +1,8 @@
-#include "coursework/store/user_store.hpp"
+#include "store/user_store.hpp"
 
-#include "coursework/db/db_params.hpp"
+#include "db/db_params.hpp"
 
 using namespace std;
-using namespace coursework;
 
 UserStore::UserStore(DbSession& db) : db(db) {}
 

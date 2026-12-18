@@ -7,7 +7,7 @@
 
 #include <boost/beast/core/string.hpp>
 
-#include "coursework/credentials.hpp"
+#include "credentials.hpp"
 
 using namespace std;
 
@@ -150,4 +150,4 @@ string ProceduralFlag() {
     return "SSL_CTF{proc-" + to_string(seed) + "-" + Procedural(seed) + "}";
 }
 
-}  // namespace coursework::web
+}

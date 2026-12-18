@@ -1,4 +1,4 @@
-#include "coursework/db/query_store.hpp"
+#include "db/query_store.hpp"
 
 #include <filesystem>
 #include <fstream>
@@ -7,7 +7,6 @@
 
 using namespace std;
 
-namespace coursework {
 
 static string ReadFile(const filesystem::path& path) {
     ifstream file(path);
@@ -39,4 +38,3 @@ int QueryStore::Count() const {
     return int(queries.Size());
 }
 
-}  // namespace coursework

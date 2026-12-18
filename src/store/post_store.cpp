@@ -1,12 +1,11 @@
-#include "coursework/store/post_store.hpp"
+#include "store/post_store.hpp"
 
 #include <stdexcept>
 
-#include "coursework/credentials.hpp"
-#include "coursework/db/db_params.hpp"
+#include "credentials.hpp"
+#include "db/db_params.hpp"
 
 using namespace std;
-using namespace coursework;
 
 PostStore::PostStore(DbSession& db) : db(db) {}
 

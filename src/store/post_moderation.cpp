@@ -1,11 +1,10 @@
-#include "coursework/store/post_store.hpp"
+#include "store/post_store.hpp"
 
-#include "coursework/credentials.hpp"
-#include "coursework/db/db_params.hpp"
-#include "coursework/words.hpp"
+#include "credentials.hpp"
+#include "db/db_params.hpp"
+#include "words.hpp"
 
 using namespace std;
-using namespace coursework;
 
 void PostStore::LogAction(PostId postId, const string& action) {
     DbParams params;
@@ -61,12 +60,16 @@ size_t PostStore::Moderate(const string& ref) {
         return 0;
     }
     PostId id = rows.GetInt(0, "id");
-    string text = rows.GetText(0, "body");
-    size_t removed = RemoveBlockedWords(text);
+    string body = rows.GetText(0, "body");
+    string subject = rows.GetText(0, "subject");
+    string author = rows.GetText(0, "author");
+    size_t removed = RemoveBlockedWords(body) + RemoveBlockedWords(subject) + RemoveBlockedWords(author);
     if (removed > 0) {
         DbParams mark;
         mark.Add(ref);
-        mark.Add(text);
+        mark.Add(body);
+        mark.Add(subject);
+        mark.Add(author);
         db.Execute("posts/mark", mark);
         LogAction(id, "sanitize");
     }
@@ -78,9 +81,26 @@ Vector<string> PostStore::LiveThreads() {
     DbParams params;
     DbResult rows = db.Execute("moderation/threads", params);
     Vector<string> refs;
-    for (int i = 0; i < rows.RowCount(); ++i)
-        refs.PushBack(rows.GetText(i, "ref"));
+    for (int i = 0; i < rows.RowCount(); ++i) {
+        if (ContainsBlockedWords(rows.GetText(i, "body")) || ContainsBlockedWords(rows.GetText(i, "subject")) || ContainsBlockedWords(rows.GetText(i, "author")))
+            refs.PushBack(rows.GetText(i, "ref"));
+    }
     return refs;
+}
+
+Vector<Thread> PostStore::ManageThreads() {
+    DbParams params;
+    DbResult rows = db.Execute("moderation/manage", params);
+    Vector<Thread> threads;
+    for (int i = 0; i < rows.RowCount(); ++i) {
+        Thread thread;
+        thread.ref = rows.GetText(i, "ref");
+        thread.subject = rows.GetText(i, "subject");
+        thread.activity = 0;
+        thread.replies = 0;
+        threads.PushBack(thread);
+    }
+    return threads;
 }
 
 Vector<LogEntry> PostStore::ModerationLog() {

@@ -1,13 +1,12 @@
-#include "coursework/accounts.hpp"
+#include "accounts.hpp"
 
 #include <stdexcept>
 
-#include "coursework/credentials.hpp"
-#include "coursework/store/user_store.hpp"
+#include "credentials.hpp"
+#include "store/user_store.hpp"
 
 using namespace std;
 
-namespace coursework {
 
 bool EmailVerifier::Confirm(const string& email) {
     (void)email;
@@ -47,4 +46,3 @@ bool AccountMediator::SignIn(const string& login, const string& password) {
     return VerifyPassword(password, record);
 }
 
-}  // namespace coursework

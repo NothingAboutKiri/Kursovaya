@@ -1,8 +1,7 @@
-#include "coursework/db/db_params.hpp"
+#include "db/db_params.hpp"
 
 using namespace std;
 
-namespace coursework {
 
 void DbParams::Add(const string& value) {
     values.PushBack(value);
@@ -20,4 +19,3 @@ const Vector<string>& DbParams::Values() const {
     return values;
 }
 
-}  // namespace coursework

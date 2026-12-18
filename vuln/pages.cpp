@@ -252,8 +252,21 @@ string SignInPage() {
     return page.Build();
 }
 
-string ModeratorPage(const Viewer& viewer, const Vector<Post>& posts, const Vector<LogEntry>& log) {
+string ModeratorPage(const Viewer& viewer, const Vector<Post>& posts, const Vector<LogEntry>& log, const Vector<Thread>& threads) {
     PageBuilder page("Журнал модерации", viewer);
+    page.Add("<table class=\"forum\"><caption>Управление тредами</caption><tr><th>Тред</th><th>Действия</th></tr>");
+    if (threads.Size() == 0)
+        page.Add("<tr><td colspan=\"2\" class=\"empty\">Живых тредов нет.</td></tr>");
+    for (size_t i = 0; i < threads.Size(); ++i) {
+        const Thread& thread = threads[i];
+        page.Add("<tr><td><a href=\"/thread?ref=").Text(thread.ref).Add("\">")
+            .Text(thread.subject.empty() ? "тред" : thread.subject).Add("</a></td><td>")
+            .Add("<form method=\"post\" action=\"/mod/sanitize\" style=\"display:inline\"><input type=\"hidden\" name=\"ref\" value=\"").Text(thread.ref)
+            .Add("\"><button>Чистка</button></form> ")
+            .Add("<form method=\"post\" action=\"/mod/delete\" style=\"display:inline\"><input type=\"hidden\" name=\"ref\" value=\"").Text(thread.ref)
+            .Add("\"><button>Удалить</button></form></td></tr>");
+    }
+    page.Add("</table>");
     page.Add("<table class=\"forum\"><caption>Действия модерации (оператор &rarr; пост)</caption>"
              "<tr><th>Действие</th><th>Оператор</th><th>Пост</th></tr>");
     if (log.Size() == 0)
@@ -317,4 +330,4 @@ string ErrorPage(string_view text) {
     return page.Build();
 }
 
-}  // namespace coursework::web
+}

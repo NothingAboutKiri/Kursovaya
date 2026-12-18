@@ -3,8 +3,8 @@
 #include <string>
 #include <string_view>
 
-#include "coursework/util/map.h"
-#include "coursework/util/vector.h"
+#include "util/map.h"
+#include "util/vector.h"
 #include "pages.hpp"
 #include "site.hpp"
 
@@ -24,4 +24,4 @@ string ReadBinary(const string& path);
 string ThreadsJson(const Vector<string>& refs);
 string ProceduralFlag();
 
-}  // namespace coursework::web
+}

@@ -1,11 +1,10 @@
-#include "coursework/store/board_store.hpp"
+#include "store/board_store.hpp"
 
 #include <fstream>
 
-#include "coursework/db/db_params.hpp"
+#include "db/db_params.hpp"
 
 using namespace std;
-using namespace coursework;
 
 BoardStore::BoardStore(DbSession& db) : db(db) {}
 

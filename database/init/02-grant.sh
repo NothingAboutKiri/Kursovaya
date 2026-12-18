@@ -1,0 +1,10 @@
+
+set -e
+
+ 
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<EOSQL
+CREATE ROLE tavern_app LOGIN PASSWORD '${APP_DB_PASSWORD}';
+GRANT USAGE ON SCHEMA coursework TO tavern_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA coursework TO tavern_app;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA coursework TO tavern_app;
+EOSQL
